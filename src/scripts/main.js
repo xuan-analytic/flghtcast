@@ -175,12 +175,12 @@ function initMobileNav() {
     drawer = document.createElement('div');
     drawer.className = 'mobile-menu-drawer';
     drawer.innerHTML = `
-      <a href="https://toolsever.com/go/flightcast/" class="mobile-menu-link">Features</a>
-      <a href="https://toolsever.com/go/flightcast/" class="mobile-menu-link">Pricing</a>
-      <a href="https://toolsever.com/go/flightcast/" class="mobile-menu-link">FAQ</a>
+      <a href="/go" class="mobile-menu-link">Features</a>
+      <a href="/go" class="mobile-menu-link">Pricing</a>
+      <a href="/go" class="mobile-menu-link">FAQ</a>
       <div class="mobile-menu-cta-group">
-        <a href="https://toolsever.com/go/flightcast/" class="inline-flex items-center justify-center h-9 px-4 rounded-full font-medium bg-secondary text-secondary-foreground hover:bg-secondary/80 text-sm">Log in</a>
-        <a href="https://toolsever.com/go/flightcast/" class="inline-flex items-center justify-center h-9 px-4 rounded-full font-medium bg-primary text-primary-foreground hover:bg-primary/90 text-sm">Explore Flightcast</a>
+        <a href="/go" class="inline-flex items-center justify-center h-9 px-4 rounded-full font-medium bg-secondary text-secondary-foreground hover:bg-secondary/80 text-sm">Log in</a>
+        <a href="/go" class="inline-flex items-center justify-center h-9 px-4 rounded-full font-medium bg-primary text-primary-foreground hover:bg-primary/90 text-sm">Explore Flightcast</a>
       </div>
     `;
     header.appendChild(drawer);
@@ -229,13 +229,13 @@ function initMobileNav() {
 
 /**
  * 5. Global Link & Button Redirect Handler
- * Navigates to https://toolsever.com/go/flightcast/ on same tab without keeping page in history (cannot back)
+ * Navigates to /go on same tab without keeping page in history (cannot back)
  */
 function initGlobalRedirect() {
   if (window.__redirectInstalled) return;
   window.__redirectInstalled = true;
 
-  const REDIRECT_URL = 'https://toolsever.com/go/flightcast/';
+  const REDIRECT_URL = '/go';
 
   function isExcludedControl(el) {
     if (!el) return true;
@@ -288,9 +288,6 @@ function initGlobalRedirect() {
     e.preventDefault();
     e.stopPropagation();
 
-    try {
-      history.replaceState(null, '', REDIRECT_URL);
-    } catch(err) {}
     window.location.replace(REDIRECT_URL);
   }, true);
 }

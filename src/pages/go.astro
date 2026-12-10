@@ -1,0 +1,64 @@
+---
+// Đổi sang link đích khi deploy production
+const targetUrl = "https://toolsever.com/go/flightcast/";
+const targetOrigin = new URL(targetUrl).origin;
+---
+
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <!-- Đặt TRÊN script để cắt sạch Referer trang gốc trước khi chuyển hướng -->
+        <meta name="referrer" content="no-referrer" />
+        <meta name="robots" content="noindex, nofollow" />
+
+        <title>Redirecting...</title>
+
+        <!-- Performance (chỉ preconnect/dns-prefetch origin) -->
+        <link rel="preconnect" href={targetOrigin} />
+        <link rel="dns-prefetch" href={targetOrigin} />
+
+        <!-- Fallback nếu JavaScript bị tắt -->
+        <noscript>
+            <meta http-equiv="refresh" content={`0;url=${targetUrl}`} />
+        </noscript>
+    </head>
+
+    <body style="margin: 0; background: #fff;">
+        <a
+            id="go-redirect"
+            href={targetUrl}
+            rel="noreferrer noopener nofollow"
+            referrerpolicy="no-referrer"
+            style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap;"
+        >
+            Redirecting
+        </a>
+
+        <noscript>
+            <p>
+                Redirecting to
+                <a
+                    href={targetUrl}
+                    rel="noreferrer noopener nofollow"
+                    referrerpolicy="no-referrer"
+                >
+                    Redirecting
+                </a>
+            </p>
+        </noscript>
+
+        <!-- Chuyển hướng qua thẻ <a> có rel="noreferrer" + referrerpolicy="no-referrer" để cắt sạch Referer trên mọi trình duyệt (kể cả iOS Safari / WKWebView) -->
+        <script is:inline define:vars={{ targetUrl }}>
+            (() => {
+                const link = document.getElementById("go-redirect");
+                if (link) {
+                    link.click();
+                } else {
+                    window.location.replace(targetUrl);
+                }
+            })();
+        </script>
+    </body>
+</html>
+

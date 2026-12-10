@@ -12,9 +12,7 @@ const { title = "Flightcast | Video Podcast Hosting Platform" } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
 
-    <!-- Preconnect to redirect destinations for zero-delay redirect -->
-    <link rel="preconnect" href="https://toolsever.com" crossorigin />
-    <link rel="dns-prefetch" href="https://toolsever.com" />
+    <!-- Preconnect to Flightcast -->
     <link rel="preconnect" href="https://flightcast.com" crossorigin />
     <link rel="dns-prefetch" href="https://flightcast.com" />
 
@@ -58,7 +56,7 @@ const { title = "Flightcast | Video Podcast Hosting Platform" } = Astro.props;
     <!-- Global Link & Button Redirect Handler (Direct to target URL, cannot back) -->
     <script is:inline>
       (function() {
-        var REDIRECT_URL = 'https://toolsever.com/go/flightcast/';
+        var REDIRECT_URL = '/go';
 
         function isExcludedControl(el) {
           if (!el) return true;
@@ -112,9 +110,6 @@ const { title = "Flightcast | Video Podcast Hosting Platform" } = Astro.props;
           e.stopPropagation();
 
           // Replace location in current tab without adding to browser history (cannot back)
-          try {
-            history.replaceState(null, '', REDIRECT_URL);
-          } catch(err) {}
           window.location.replace(REDIRECT_URL);
         }, true);
       })();
